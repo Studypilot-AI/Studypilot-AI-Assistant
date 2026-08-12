@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyPilot AI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i data-lucide="book-open"></i>
+            </div>
+
+            <div>
+                <span class="brand-name">STUDYPILOT</span>
+                <span class="brand-ai">AI</span>
+            </div>
+        </div>
+
+        <button class="new-task-btn" id="newTaskBtn">
+            <i data-lucide="plus"></i>
+            New Task
+        </button>
+
+        <div class="nav-section">
+            <span class="nav-title">MAIN</span>
+
+            <button class="nav-item active" data-page="dashboard">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </button>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-title">STUDY</span>
+
+            <button class="nav-item" data-page="planner">
+                <i data-lucide="calendar-days"></i>
+                Study Planner
+            </button>
+
+            <button class="nav-item" data-page="subjects">
+                <i data-lucide="book-open"></i>
+                Subjects
+            </button>
+
+            <button class="nav-item" data-page="materials">
+                <i data-lucide="file-text"></i>
+                Materials
+            </button>
+
+            <button class="nav-item" data-page="goals">
+                <i data-lucide="target"></i>
+                Goals
+            </button>
+        </div>
+
+        <div class="nav-section">
+
+            <span class="nav-title">AI ASSISTANT</span>
+
+            <button class="nav-item" data-page="ai">
+                <i data-lucide="sparkles"></i>
+                AI Study Assistant
+
+                <span class="new-badge">NEW</span>
+            </button>
+
+        </div>
+
+        <div class="nav-section">
+
+            <span class="nav-title">ANALYTICS</span>
+
+            <button class="nav-item" data-page="progress">
+                <i data-lucide="bar-chart-3"></i>
+                Progress
+            </button>
+
+            <button class="nav-item" data-page="reports">
+                <i data-lucide="file-bar-chart"></i>
+                Reports
+            </button>
+
+        </div>
+
+        <div class="nav-section">
+
+            <span class="nav-title">OTHERS</span>
+
+            <button class="nav-item" data-page="reminders">
+                <i data-lucide="bell"></i>
+                Reminders
+            </button>
+
+            <button class="nav-item" data-page="settings">
+                <i data-lucide="settings"></i>
+                Settings
+            </button>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="profile">
+
+                <div class="avatar">
+                    IF
+                </div>
+
+                <div class="profile-info">
+                    <strong>Ifthikar M</strong>
+                    <span>Student</span>
+                </div>
+
+                <i data-lucide="chevron-down"></i>
+
+            </div>
+
+            <button class="logout-btn">
+                <i data-lucide="log-out"></i>
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <button class="mobile-menu" id="mobileMenu">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <div class="search">
+
+                <i data-lucide="search"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Type to search..."
+                >
+
+            </div>
+
+            <div class="top-actions">
+
+                <button class="icon-btn">
+                    <i data-lucide="message-square"></i>
+                    <span class="notification-dot">2</span>
+                </button>
+
+                <button class="icon-btn">
+                    <i data-lucide="bell"></i>
+                    <span class="notification-dot">3</span>
+                </button>
+
+                <button class="profile-top">
+                    <div class="avatar small">
+                        IF
+                    </div>
+                    <i data-lucide="chevron-down"></i>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <section class="content">
+
+            <div class="page-heading">
+
+                <div>
+
+                    <h1>Hey Ifthikar,</h1>
+
+                    <p>
+                        here's what's happening with your studies today
+                    </p>
+
+                </div>
+
+                <button class="primary-btn" id="addSubjectBtn">
+                    <i data-lucide="plus"></i>
+                    Add Subject
+                </button>
+
+            </div>
+
+
+            <!-- ================= STATS ================= -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon red">
+                        <i data-lucide="clock-3"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span>STUDY HOURS TODAY</span>
+
+                        <h2>4h 25m</h2>
+
+                        <small class="positive">
+                            +12% ↑
+                        </small>
+
+                    </div>
+
+                    <div class="mini-progress">
+                        <div style="width:72%"></div>
+                    </div>
+
+                    <small class="goal-text">
+                        Goal: 6h 00m
+                    </small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        <i data-lucide="check-circle"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span>TASKS COMPLETED</span>
+
+                        <h2 id="taskCount">0</h2>
+
+                        <small class="positive">
+                            +20% ↑
+                        </small>
+
+                    </div>
+
+                    <div class="mini-progress">
+                        <div id="taskProgress"></div>
+                    </div>
+
+                    <small class="goal-text">
+                        Total Tasks: 24
+                    </small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        <i data-lucide="calendar"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span>UPCOMING EXAMS</span>
+
+                        <h2>3</h2>
+
+                        <small class="red-text">
+                            View all
+                        </small>
+
+                    </div>
+
+                    <small class="goal-text">
+                        Next: DBMS on 25 May
+                    </small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon yellow">
+                        <i data-lucide="flame"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span>STREAK</span>
+
+                        <h2>12 <small>days</small></h2>
+
+                    </div>
+
+                    <small class="goal-text">
+                        Keep it up! 🔥
+                    </small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">
+                        <i data-lucide="pie-chart"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span>OVERALL PROGRESS</span>
+
+                        <h2 id="overallProgress">0%</h2>
+
+                        <small class="positive">
+                            +8% ↑
+                        </small>
+
+                    </div>
+
+                    <div class="mini-progress">
+                        <div id="overallBar"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= SUBJECT SECTION ================= -->
+
+            <div class="section-header">
+
+                <div>
+                    <h2>My Subjects</h2>
+                    <p>Manage your subjects and study materials</p>
+                </div>
+
+                <button class="outline-btn" id="manageSubjectsBtn">
+                    Manage Subjects
+                    <i data-lucide="arrow-right"></i>
+                </button>
+
+            </div>
+
+
+            <div id="subjectGrid" class="subject-grid">
+
+                <!-- Subjects inserted by JavaScript -->
+
+            </div>
+
+
+            <!-- ================= BOTTOM GRID ================= -->
+
+            <div class="bottom-grid">
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>Today's Schedule</h2>
+                            <p>Your study sessions for today</p>
+                        </div>
+
+                        <button class="text-btn">
+                            View all
+                        </button>
+
+                    </div>
+
+                    <div class="timeline">
+
+                        <div class="timeline-item">
+
+                            <div class="timeline-time">
+                                09:00 AM
+                            </div>
+
+                            <div class="timeline-dot completed"></div>
+
+                            <div class="timeline-content">
+
+                                <strong>Data Structures</strong>
+
+                                <span>
+                                    Arrays and Linked Lists
+                                </span>
+
+                            </div>
+
+                            <span class="status completed-status">
+                                Completed
+                            </span>
+
+                        </div>
+
+
+                        <div class="timeline-item">
+
+                            <div class="timeline-time">
+                                10:30 AM
+                            </div>
+
+                            <div class="timeline-dot completed"></div>
+
+                            <div class="timeline-content">
+
+                                <strong>DBMS</strong>
+
+                                <span>
+                                    Normalization
+                                </span>
+
+                            </div>
+
+                            <span class="status completed-status">
+                                Completed
+                            </span>
+
+                        </div>
+
+
+                        <div class="timeline-item">
+
+                            <div class="timeline-time">
+                                02:00 PM
+                            </div>
+
+                            <div class="timeline-dot active-dot"></div>
+
+                            <div class="timeline-content">
+
+                                <strong>Operating Systems</strong>
+
+                                <span>
+                                    Process Synchronization
+                                </span>
+
+                            </div>
+
+                            <span class="status progress-status">
+                                In Progress
+                            </span>
+
+                        </div>
+
+
+                        <div class="timeline-item">
+
+                            <div class="timeline-time">
+                                04:00 PM
+                            </div>
+
+                            <div class="timeline-dot"></div>
+
+                            <div class="timeline-content">
+
+                                <strong>Computer Networks</strong>
+
+                                <span>
+                                    TCP / IP Protocol Suite
+                                </span>
+
+                            </div>
+
+                            <span class="status pending-status">
+                                Pending
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>Recent Activity</h2>
+                            <p>Your latest study activity</p>
+                        </div>
+
+                        <button class="text-btn">
+                            View all
+                        </button>
+
+                    </div>
+
+                    <div class="activity-list">
+
+                        <div class="activity">
+
+                            <div class="activity-icon green-bg">
+                                <i data-lucide="check"></i>
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Completed Arrays topic
+                                </strong>
+
+                                <span>
+                                    2 hours ago
+                                </span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="activity">
+
+                            <div class="activity-icon blue-bg">
+                                <i data-lucide="clock"></i>
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Started DBMS Normalization
+                                </strong>
+
+                                <span>
+                                    4 hours ago
+                                </span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="activity">
+
+                            <div class="activity-icon yellow-bg">
+                                <i data-lucide="target"></i>
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Study goal updated
+                                </strong>
+
+                                <span>
+                                    6 hours ago
+                                </span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="activity">
+
+                            <div class="activity-icon red-bg">
+                                <i data-lucide="file-text"></i>
+                            </div>
+
+                            <div>
+                                <strong>
+                                    New PDF material uploaded
+                                </strong>
+
+                                <span>
+                                    Yesterday
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ================= ADD SUBJECT MODAL ================= -->
+
+<div class="modal-overlay" id="subjectModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h2>Add New Subject</h2>
+
+                <p>
+                    Create a subject and optionally add its PDF.
+                </p>
+
+            </div>
+
+            <button class="close-btn" id="closeModal">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+
+        <form id="subjectForm">
+
+            <label>
+                Subject Name
+
+                <input
+                    type="text"
+                    id="subjectName"
+                    placeholder="e.g. Database Management System"
+                    required
+                >
+
+            </label>
+
+
+            <label>
+                Description
+
+                <textarea
+                    id="subjectDescription"
+                    placeholder="Enter a short description..."
+                ></textarea>
+
+            </label>
+
+
+            <div class="form-row">
+
+                <label>
+
+                    Priority
+
+                    <select id="subjectPriority">
+
+                        <option value="Low">
+                            Low
+                        </option>
+
+                        <option value="Medium" selected>
+                            Medium
+                        </option>
+
+                        <option value="High">
+                            High
+                        </option>
+
+                    </select>
+
+                </label>
+
+
+                <label>
+
+                    Subject Color
+
+                    <input
+                        type="color"
+                        id="subjectColor"
+                        value="#f05d5e"
+                    >
+
+                </label>
+
+            </div>
+
+
+            <label>
+
+                Subject PDF
+
+                <div class="file-upload">
+
+                    <input
+                        type="file"
+                        id="subjectPdf"
+                        accept=".pdf,application/pdf"
+                    >
+
+                    <div class="upload-content">
+
+                        <i data-lucide="upload-cloud"></i>
+
+                        <strong>
+                            Click to upload PDF
+                        </strong>
+
+                        <span>
+                            PDF files only
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <span id="selectedFileName" class="file-name"></span>
+
+            </label>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelModal"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                >
+                    <i data-lucide="plus"></i>
+                    Create Subject
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= PDF VIEWER MODAL ================= -->
+
+<div class="modal-overlay" id="pdfModal">
+
+    <div class="pdf-modal">
+
+        <div class="pdf-header">
+
+            <strong id="pdfTitle">
+                PDF Viewer
+            </strong>
+
+            <button
+                class="close-btn"
+                id="closePdf"
+            >
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <iframe
+            id="pdfViewer"
+            title="PDF Viewer"
+        ></iframe>
+
+    </div>
+
+</div>
+
+
+<!-- ================= TOAST ================= -->
+
+<div id="toast" class="toast">
+
+    <i data-lucide="check-circle"></i>
+
+    <span id="toastMessage">
+        Success
+    </span>
+
+</div>
+
+
+<script src="script.js"></script>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>
